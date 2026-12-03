@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6ff" />
+    <meta
+      name="description"
+      content="Explore mundos, resolva desafios e descubra como a matemática pode ser divertida com MathQuest."
+    />
+    <title>MathQuest — Aventura Matemática</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-view="inicio" aria-label="MathQuest, página inicial">
+          <span class="brand-mark">✳</span>
+          <span class="brand-name">math<span>quest</span></span>
+        </a>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+        <nav class="main-nav" aria-label="Navegação principal">
+          <button class="nav-link active" data-view="inicio"><span>⌂</span> Início</button>
+          <button class="nav-link" data-view="mundos"><span>◈</span> Mapa de mundos</button>
+          <button class="nav-link" data-view="jogos"><span>⚡</span> Minijogos <span class="nav-new">NOVO</span></button>
+          <button class="nav-link" data-view="progresso"><span>▥</span> Meu progresso</button>
+          <button class="nav-link" data-view="conquistas"><span>♜</span> Conquistas</button>
+        </nav>
+
+        <div class="sidebar-label worlds-label">SEUS MUNDOS</div>
+        <div class="world-links" id="sidebar-worlds"></div>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-mascot">
+          <span class="mascot-orbit"></span>
+          <span class="mascot-face">🤖</span>
+          <div class="mascot-message">Oi, aventureiro!<br />Vamos aprender?</div>
+          <span class="mascot-star">✦</span>
+        </div>
+        <button class="profile-button" data-view="progresso">
+          <span class="avatar-mini" id="sidebar-avatar">🧑‍🚀</span>
+          <span class="profile-copy"><strong id="sidebar-name">Aventureiro</strong><small id="sidebar-level">Nível 1 · Explorador</small></span>
+          <span class="profile-more">···</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button>
+          <div class="breadcrumbs"><span>MathQuest</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Início</strong></div>
+          <div class="topbar-right">
+            <div class="streak-pill" title="Dias seguidos aprendendo"><span>🔥</span><strong id="streak-count">0</strong><span class="streak-caption">dias</span></div>
+            <div class="coin-pill"><span class="coin-icon">◉</span><strong id="coin-count">0</strong><span class="coin-label">moedas</span></div>
+            <button class="sound-button" id="sound-toggle" aria-label="Ativar ou desativar sons" title="Ativar ou desativar sons">♫</button>
+          </div>
+        </header>
+
+        <div class="view active" id="view-inicio">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="sparkle">✦</span> SUA PRÓXIMA GRANDE AVENTURA COMEÇA AQUI</p>
+              <h1>Olá, <span id="welcome-name">aventureiro</span>! <span class="wave">👋</span></h1>
+              <p class="welcome-subtitle">Pronto para aprender brincando hoje?</p>
+            </div>
+            <button class="date-chip" id="today-chip">📅 <span>Hoje</span></button>
+          </section>
+
+          <section class="hero-card">
+            <div class="hero-content">
+              <div class="hero-tag"><span>✦</span> CONTINUE SUA JORNADA</div>
+              <h2>O Reino da<br />Adição te espera!</h2>
+              <p>Resolva desafios, ajude o MAT e conquiste estrelas pelo caminho.</p>
+              <button class="button button-light" data-action="continue">Continuar aventura <span>→</span></button>
+              <div class="hero-progress">
+                <div class="hero-progress-line"><span id="hero-progress-fill"></span></div>
+                <span id="hero-progress-label">Fase 1 de 5</span>
+              </div>
+            </div>
+            <div class="hero-art" aria-label="Ilustração de um pequeno robô aventureiro">
+              <div class="hero-sun"></div><span class="hero-cloud cloud-one">☁</span><span class="hero-cloud cloud-two">☁</span>
+              <span class="hero-hill hill-back"></span><span class="hero-hill hill-front"></span>
+              <span class="hero-crystal crystal-one">✦</span><span class="hero-crystal crystal-two">✧</span>
+              <span class="hero-robot">🤖</span><span class="hero-bush">🌱</span><span class="hero-flag">⚑</span>
+            </div>
+            <div class="hero-dots"><span></span><i></i><i></i><i></i><i></i></div>
+          </section>
+
+          <section class="stats-grid" aria-label="Seu resumo de aprendizagem">
+            <article class="stat-card"><div class="stat-icon purple">◈</div><div><span class="stat-label">NÍVEL ATUAL</span><div class="stat-value"><strong id="stat-level">1</strong><span id="stat-title">Explorador</span></div><div class="stat-meter"><span id="xp-progress-fill"></span></div></div></article>
+            <article class="stat-card"><div class="stat-icon yellow">✦</div><div><span class="stat-label">ESTRELAS</span><div class="stat-value"><strong id="stat-stars">0</strong><span>estrelas conquistadas</span></div><div class="mini-star-row">✦ ✦ ✦ <small>continue brilhando!</small></div></div></article>
+            <article class="stat-card"><div class="stat-icon green">✓</div><div><span class="stat-label">DESAFIOS</span><div class="stat-value"><strong id="stat-challenges">0</strong><span>resolvidos</span></div><div class="stat-subline"><span class="status-dot"></span> Uma questão de cada vez!</div></div></article>
+            <article class="stat-card"><div class="stat-icon orange">◎</div><div><span class="stat-label">PRECISÃO</span><div class="stat-value"><strong id="stat-accuracy">0%</strong></div><div class="accuracy-meter"><span id="accuracy-progress-fill"></span></div></div></article>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading"><div><p class="eyebrow">ESCOLHA SEU PRÓXIMO PASSO</p><h2>Explore os mundos <span class="heading-sparkle">✳</span></h2></div><button class="text-link" data-view="mundos">Ver mapa completo <span>→</span></button></div>
+            <div class="world-grid" id="home-worlds"></div>
+          </section>
+
+          <section class="bottom-grid">
+            <article class="panel activity-panel">
+              <div class="panel-heading"><div><p class="eyebrow">UM POUQUINHO TODO DIA</p><h3>Minha atividade</h3></div><span class="this-week">Esta semana⌄</span></div>
+              <div class="activity-chart" id="activity-chart" aria-label="Atividade de desafios nesta semana"></div>
+              <div class="chart-footer"><span>Seu progresso está ficando incrível ✨</span><strong id="week-total">0 desafios</strong></div>
+            </article>
+            <article class="panel mascot-tip">
+              <div class="tip-badge">✧ DICA DO MAT</div>
+              <div class="tip-copy"><h3>Matemática também é uma aventura!</h3><p>Errar faz parte de aprender. Cada tentativa te deixa ainda mais perto da resposta!</p><button class="text-link" data-action="hint">Me conte mais <span>→</span></button></div>
+              <div class="tip-robot">🤖<span>✦</span></div>
+            </article>
+          </section>
+          <footer class="page-footer">Feito com <span>♥</span> para pequenos grandes exploradores.</footer>
+        </div>
+
+        <div class="view" id="view-mundos">
+          <section class="page-heading"><p class="eyebrow">UM UNIVERSO DE DESCOBERTAS</p><h1>Mapa de mundos <span>🗺️</span></h1><p>Escolha seu próximo destino. Os mundos se abrem conforme você avança!</p></section>
+          <div class="world-grid all-worlds" id="all-worlds"></div>
+          <section class="map-banner"><span>🧭</span><div><strong>Dica do MAT</strong><p>Complete os desafios de um mundo para desbloquear o próximo!</p></div><span class="map-banner-bot">🤖</span></section>
+        </div>
+
+        <div class="view" id="view-jogos">
+          <section class="page-heading"><p class="eyebrow">APRENDER NUNCA FOI TÃO DIVERTIDO</p><h1>Hora de jogar! <span>🎮</span></h1><p>Entre em um minijogo, pratique e ganhe recompensas pelo caminho.</p></section>
+          <div class="games-grid" id="games-grid"></div>
+          <section class="learning-panel panel">
+            <div><p class="eyebrow">PRATIQUE DO SEU JEITO</p><h2>Escolha um desafio</h2><p>Selecione um tema e ajuste a dificuldade para começar.</p></div>
+            <div class="learning-controls"><label>Tema<select id="topic-select"></select></label><label>Dificuldade<select id="difficulty-select"><option value="easy">Fácil</option><option value="medium">Médio</option><option value="hard">Difícil</option><option value="expert">Especialista</option></select></label><button class="button button-primary" data-action="start-topic">Começar desafio <span>→</span></button></div>
+          </section>
+        </div>
+
+        <div class="view" id="view-progresso">
+          <section class="page-heading"><p class="eyebrow">CADA PASSO CONTA</p><h1>Meu progresso <span>📈</span></h1><p>Olha só tudo o que você já conquistou na sua aventura.</p></section>
+          <div class="progress-summary stats-grid">
+            <article class="stat-card"><div class="stat-icon purple">✧</div><div><span class="stat-label">EXPERIÊNCIA TOTAL</span><div class="stat-value"><strong id="progress-xp">0</strong><span>XP</span></div></div></article>
+            <article class="stat-card"><div class="stat-icon green">✓</div><div><span class="stat-label">TAXA DE ACERTO</span><div class="stat-value"><strong id="progress-accuracy">0%</strong></div></div></article>
+            <article class="stat-card"><div class="stat-icon yellow">◷</div><div><span class="stat-label">TEMPO DE ESTUDO</span><div class="stat-value"><strong id="progress-time">0</strong><span>minutos</span></div></div></article>
+            <article class="stat-card"><div class="stat-icon orange">⚑</div><div><span class="stat-label">MUNDOS ABERTOS</span><div class="stat-value"><strong id="progress-worlds">1/7</strong></div></div></article>
+          </div>
+          <section class="section-block progress-section"><div class="section-heading"><div><p class="eyebrow">SUAS HABILIDADES</p><h2>Em que você está mandando bem? <span>💪</span></h2></div></div><div class="panel skill-panel" id="skill-progress"></div></section>
+          <section class="section-block progress-section"><div class="section-heading"><div><p class="eyebrow">MISSÕES RECENTES</p><h2>Histórico de aprendizagem</h2></div></div><div class="panel history-panel" id="history-list"></div></section>
+          <section class="section-block progress-section"><div class="section-heading"><div><p class="eyebrow">AVENTUREIROS DA SEMANA</p><h2>Ranking local <span>🏆</span></h2></div></div><div class="panel ranking-panel" id="ranking-list"><span>Jogue desafios para aparecer no ranking desta semana.</span></div></section>
+          <section class="panel profile-settings"><div><p class="eyebrow">SUA IDENTIDADE DE AVENTUREIRO</p><h2>Escolha seu avatar e nome</h2><p>Personalize seu perfil para deixar a jornada com a sua cara.</p></div><div class="avatar-controls"><select id="avatar-select" aria-label="Escolher avatar"><option value="🧑‍🚀">🧑‍🚀 Explorador espacial</option><option value="🧙">🧙 Mago da matemática</option><option value="🦊">🦊 Raposa esperta</option><option value="🐱">🐱 Gatinho curioso</option><option value="🦄">🦄 Unicórnio brilhante</option></select><input id="name-input" maxlength="20" placeholder="Seu nome" aria-label="Seu nome" /><button class="button button-primary" data-action="save-profile">Salvar</button></div></section>
+        </div>
+
+        <div class="view" id="view-conquistas">
+          <section class="page-heading"><p class="eyebrow">SUAS VITÓRIAS MERECEM BRILHAR</p><h1>Sala de conquistas <span>🏅</span></h1><p>Continue explorando para desbloquear medalhas especiais!</p></section>
+          <div class="achievement-grid" id="achievement-grid"></div>
+          <section class="section-block"><div class="section-heading"><div><p class="eyebrow">AMIGOS DA AVENTURA</p><h2>Personagens para conhecer <span>✨</span></h2></div></div><div class="character-grid" id="character-grid"></div></section>
+        </div>
+
+        <div class="view" id="view-jogar">
+          <section class="game-topline"><button class="back-button" data-action="back">← Voltar</button><span class="game-world-label" id="game-world-label">REINO DA ADIÇÃO · FASE 1</span><span class="game-counter" id="game-counter">DESAFIO 1/5</span></section>
+          <section class="quiz-card" id="quiz-card"></section>
+        </div>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+    <dialog class="result-dialog" id="result-dialog"><div id="result-content"></div></dialog>
+  </body>
+</html>
